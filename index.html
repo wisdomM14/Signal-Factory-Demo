@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forex Factory Trading</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#25d1f4",
+                        "accent-magenta": "#ff00ff",
+                        "accent-purple": "#bf00ff",
+                        "background-dark": "#0a0a0f",
+                        "background-darker": "#050508",
+                        "glass": "rgba(255, 255, 255, 0.03)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "sans": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1f2937 1px, transparent 1px), linear-gradient(to bottom, #1f2937 1px, transparent 1px)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>.neon-text-primary {
+            text-shadow: 0 0 10px rgba(37, 209, 244, 0.5);
+        }
+        .neon-border-primary {
+            box-shadow: 0 0 15px rgba(37, 209, 244, 0.2);
+        }
+        .glass-panel {
+            background: rgba(20, 25, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-dark {
+            background: rgba(5, 5, 8, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-spot {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .animate-scan {
+            animation: scanline 3s linear infinite;
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .radial-progress {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .radial-progress circle {
+            transition: stroke-dashoffset 1s linear;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display overflow-x-hidden antialiased">
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+<div class="absolute inset-0 bg-[url('https://placeholder.pics/svg/20')] opacity-[0.03]" style="background-size: 40px 40px;"></div>
+<div class="glow-spot bg-accent-purple w-96 h-96 top-[-100px] left-[-100px]"></div>
+<div class="glow-spot bg-primary w-[500px] h-[500px] bottom-[-100px] right-[-100px] opacity-20"></div>
+<div class="glow-spot bg-accent-magenta w-64 h-64 top-[20%] right-[20%] opacity-20"></div>
+</div>
+<nav class="relative z-50 w-full border-b border-glass-border bg-background-darker/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-accent-purple flex items-center justify-center text-background-darker">
+<span class="material-symbols-outlined text-xl">candlestick_chart</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-white">Forex<span class="text-primary">Factory</span></h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden md:block text-xs text-gray-400 font-mono"><span class="w-2 h-2 rounded-full bg-green-500 inline-block mr-2 animate-pulse"></span>SYSTEM ONLINE</span>
+<button class="flex items-center justify-center h-9 px-4 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium transition-colors">
+                    Join Telegram
+                </button>
+</div>
+</div>
+</nav>
+<main class="relative z-10 flex flex-col items-center pt-12 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+<div class="text-center max-w-4xl mb-12 space-y-4 animate-fade-in-up">
+<div class="inline-flex items-center px-3 py-1 rounded-full border border-accent-purple/30 bg-accent-purple/10 text-accent-purple text-xs font-bold uppercase tracking-widest mb-2">
+<span class="material-symbols-outlined text-sm mr-1">auto_awesome</span> Entry Signals V 3.5
+            </div>
+<h2 class="text-4xl md:text-6xl font-bold leading-tight tracking-tight">
+                Institutional-Grade Intelligence.<br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-accent-magenta">Retail Access.</span>
+</h2>
+<p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto font-light">
+                Harness the power of market sentiment analysis. Live signals deployed instantly with zero latency.
+            </p>
+</div>
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+<div class="lg:col-span-3 glass-panel rounded-xl p-6 flex flex-col justify-between min-h-[300px] border-l-4 border-l-accent-magenta/50">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Sentiment</h3>
+<span class="material-symbols-outlined text-gray-500">query_stats</span>
+</div>
+<div class="flex-1 flex flex-col justify-center gap-6">
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-accent-magenta font-bold">Bearish</span>
+<span class="text-gray-400">32%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-accent-magenta w-[32%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-gray-400">Neutral</span>
+<span class="text-gray-400">14%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gray-500 w-[14%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-primary font-bold">Bullish</span>
+<span class="text-gray-400">54%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden relative">
+<div class="h-full bg-primary w-[54%] shadow-[0_0_10px_rgba(37,209,244,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-white/10">
+<div class="text-xs text-gray-400 mb-1">Dominant Trend</div>
+<div class="text-xl font-bold text-white flex items-center gap-2">
+                        STRONG BUY <span class="material-symbols-outlined text-primary animate-bounce">arrow_upward</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 glass-panel rounded-xl p-1 relative overflow-hidden group border-t-4 border-t-primary/50">
+<div class="absolute top-4 left-4 right-4 flex justify-between items-start z-10">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-bold text-white">EUR/USD</h3>
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-bold">LIVE</span>
+</div>
+<p class="text-2xl font-mono text-white mt-1">1.0845 <span class="text-sm text-primary">+0.04%</span></p>
+</div>
+<div class="flex gap-1">
+<span class="px-2 py-1 rounded bg-white/10 text-xs text-gray-400">1H</span>
+<span class="px-2 py-1 rounded bg-primary/20 text-primary text-xs font-bold border border-primary/20">4H</span>
+<span class="px-2 py-1 rounded bg-white/10 text-xs text-gray-400">1D</span>
+</div>
+</div>
+<div class="h-[340px] w-full pt-16 relative">
+<div class="absolute inset-0 pt-16 px-4 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="w-full h-px bg-gray-500 border-dashed border-b border-gray-500"></div>
+<div class="w-full h-px bg-gray-500 border-dashed border-b border-gray-500"></div>
+<div class="w-full h-px bg-gray-500 border-dashed border-b border-gray-500"></div>
+<div class="w-full h-px bg-gray-500 border-dashed border-b border-gray-500"></div>
+</div>
+<svg class="w-full h-full text-primary drop-shadow-[0_0_10px_rgba(37,209,244,0.3)]" preserveAspectRatio="none" viewBox="0 0 400 200">
+<defs>
+<linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#25d1f4" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#25d1f4" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,150 Q40,140 60,160 T120,130 T180,140 T240,90 T300,110 T360,50 L400,30 V200 H0 Z" fill="url(#chartGradient)" stroke="none"></path>
+<path d="M0,150 Q40,140 60,160 T120,130 T180,140 T240,90 T300,110 T360,50 L400,30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<circle class="animate-ping" cx="240" cy="90" fill="#ffffff" r="4"></circle>
+<circle cx="240" cy="90" fill="#25d1f4" r="3"></circle>
+</svg>
+<div class="absolute top-[35%] left-[58%] transform -translate-x-1/2 -translate-y-1/2 bg-background-dark/90 border border-primary px-3 py-1 rounded shadow-lg backdrop-blur-sm z-20">
+<div class="flex items-center gap-1 text-xs font-bold text-primary">
+<span class="material-symbols-outlined text-sm">bolt</span> ENTRY SIGNAL
+                        </div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-3 glass-panel rounded-xl p-6 flex flex-col justify-between min-h-[300px] border-r-4 border-r-primary/50">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Confidence</h3>
+<span class="material-symbols-outlined text-gray-500">verified_user</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center relative">
+<div class="relative w-32 h-32">
+<svg class="w-full h-full radial-progress" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#1f2937" stroke-width="8"></circle>
+<circle class="drop-shadow-[0_0_8px_rgba(37,209,244,0.6)]" cx="50" cy="50" fill="none" r="45" stroke="#25d1f4" stroke-dasharray="283" stroke-dashoffset="28" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-bold text-white">94%</span>
+<span class="text-[10px] text-gray-400 uppercase">Probability</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-white/10">
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs text-gray-400">AI Latency</span>
+<span class="text-xs text-primary font-mono">12ms</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-gray-400">Processing</span>
+<span class="text-xs text-green-400 font-mono flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> LIVE</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full max-w-2xl mx-auto flex flex-col items-center gap-4">
+<button class="group relative w-full sm:w-auto min-w-[300px] flex items-center justify-center gap-3 bg-primary hover:bg-cyan-400 text-background-darker font-bold text-lg py-4 px-8 rounded-lg shadow-[0_0_20px_rgba(37,209,244,0.4)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(37,209,244,0.6)]">
+<span class="absolute inset-0 rounded-lg border-2 border-white/20"></span>
+<span class="material-symbols-outlined">key</span>
+<span>Access Live Market Signals</span>
+<span class="absolute -top-2 -right-2 flex h-4 w-4">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-4 w-4 bg-red-500"></span>
+</span>
+</button>
+<div class="flex items-center gap-2 text-sm text-gray-400 bg-black/30 px-4 py-1 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-base text-accent-magenta">timer</span>
+<span>Session expires in: <span class="font-mono text-white">04:59</span></span>
+</div>
+</div>
+</main>
+<div class="w-full border-y border-white/10 bg-black/40 backdrop-blur-sm py-3 mb-16 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-background-dark to-transparent z-10 pointer-events-none"></div>
+<div class="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-background-dark to-transparent z-10 pointer-events-none"></div>
+<div class="ticker-wrap">
+<div class="ticker">
+<div class="inline-flex gap-8 px-4 items-center">
+<span class="text-gray-400 font-mono text-sm">EUR/USD <span class="text-green-400">1.0845 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">GBP/JPY <span class="text-green-400">182.45 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">BTC/USD <span class="text-red-400">64,320 ▼</span></span>
+<span class="text-gray-400 font-mono text-sm">XAU/USD <span class="text-green-400">2,340 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">USD/JPY <span class="text-green-400">149.20 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">ETH/USD <span class="text-green-400">3,450 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">EUR/USD <span class="text-green-400">1.0845 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">GBP/JPY <span class="text-green-400">182.45 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">BTC/USD <span class="text-red-400">64,320 ▼</span></span>
+<span class="text-gray-400 font-mono text-sm">XAU/USD <span class="text-green-400">2,340 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">USD/JPY <span class="text-green-400">149.20 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">ETH/USD <span class="text-green-400">3,450 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">EUR/USD <span class="text-green-400">1.0845 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">GBP/JPY <span class="text-green-400">182.45 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">BTC/USD <span class="text-red-400">64,320 ▼</span></span>
+<span class="text-gray-400 font-mono text-sm">XAU/USD <span class="text-green-400">2,340 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">USD/JPY <span class="text-green-400">149.20 ▲</span></span>
+<span class="text-gray-400 font-mono text-sm">ETH/USD <span class="text-green-400">3,450 ▲</span></span>
+</div>
+</div>
+</div>
+</div>
+<section class="max-w-7xl mx-auto px-6 pb-20 border-b border-white/5">
+<div class="text-center mb-16">
+<span class="text-primary text-sm font-bold tracking-widest uppercase mb-3 block">Step-by-Step Workflow</span>
+<h2 class="text-3xl md:text-4xl font-bold text-white">How the System Works</h2>
+<div class="w-16 h-1 bg-gradient-to-r from-primary to-accent-purple mx-auto mt-6 rounded"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+<div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent z-0"></div>
+<div class="group glass-panel rounded-xl p-8 hover:bg-white/5 transition-all duration-300 relative overflow-hidden border border-white/5 z-10">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all"></div>
+<div class="w-16 h-16 mx-auto rounded-2xl bg-background-darker border border-primary/30 text-primary flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(37,209,244,0.15)] relative">
+<span class="material-symbols-outlined text-3xl">input</span>
+<div class="absolute -bottom-3 px-2 py-0.5 bg-primary text-background-darker text-[10px] font-bold rounded">STEP 01</div>
+</div>
+<div class="text-center">
+<h3 class="text-xl font-bold text-white mb-3">Connect Data Stream</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Link your account to our institutional liquidity feed. Our API handles the handshake instantly.
+                    </p>
+</div>
+</div>
+<div class="group glass-panel rounded-xl p-8 hover:bg-white/5 transition-all duration-300 relative overflow-hidden border border-white/5 z-10">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-accent-magenta/10 rounded-full blur-2xl group-hover:bg-accent-magenta/20 transition-all"></div>
+<div class="w-16 h-16 mx-auto rounded-2xl bg-background-darker border border-accent-magenta/30 text-accent-magenta flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(255,0,255,0.15)] relative">
+<span class="material-symbols-outlined text-3xl">neurology</span>
+<div class="absolute -bottom-3 px-2 py-0.5 bg-accent-magenta text-white text-[10px] font-bold rounded">STEP 02</div>
+</div>
+<div class="text-center">
+<h3 class="text-xl font-bold text-white mb-3">AI Sentiment Analysis</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Our neural network scans 50+ economic indicators and chart patterns to identify breakout zones.
+                    </p>
+</div>
+</div>
+<div class="group glass-panel rounded-xl p-8 hover:bg-white/5 transition-all duration-300 relative overflow-hidden border border-white/5 z-10">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-green-500/10 rounded-full blur-2xl group-hover:bg-green-500/20 transition-all"></div>
+<div class="w-16 h-16 mx-auto rounded-2xl bg-background-darker border border-green-500/30 text-green-400 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(74,222,128,0.15)] relative">
+<span class="material-symbols-outlined text-3xl">payments</span>
+<div class="absolute -bottom-3 px-2 py-0.5 bg-green-500 text-background-darker text-[10px] font-bold rounded">STEP 03</div>
+</div>
+<div class="text-center">
+<h3 class="text-xl font-bold text-white mb-3">Execute Signals</h3>
+<p class="text-gray-400 text-sm leading-relaxed">
+                        Receive precision entry and exit points. Copy the signal or automate execution for hands-free growth.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-background-darker relative overflow-hidden">
+<div class="absolute inset-0 bg-grid-pattern opacity-[0.05]"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="mb-12 flex flex-col md:flex-row justify-between items-end gap-6">
+<div>
+<h2 class="text-3xl font-bold text-white mb-2">Performance &amp; Transparency</h2>
+<p class="text-gray-400 max-w-lg">Real-time verification of signal accuracy and strategy execution. We believe in complete data transparency.</p>
+</div>
+<button class="px-4 py-2 rounded border border-primary/30 text-primary text-sm font-medium hover:bg-primary/10 transition-colors flex items-center gap-2">
+Join Telegram Winning Team
+                </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-4 space-y-6">
+<div class="glass-panel p-8 rounded-xl border border-white/5 h-full">
+<h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">psychology</span> Strategy Logic
+                        </h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-400 shrink-0">check_circle</span>
+<div>
+<strong class="block text-white text-sm">Trend Following</strong>
+<span class="text-xs text-gray-500">Identifies major institutional order flows.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-400 shrink-0">check_circle</span>
+<div>
+<strong class="block text-white text-sm">News Filtering</strong>
+<span class="text-xs text-gray-500">Auto-shutdown during high-impact news events.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-400 shrink-0">check_circle</span>
+<div>
+<strong class="block text-white text-sm">Dynamic Risk Management</strong>
+<span class="text-xs text-gray-500">Adjusts lot size based on volatility.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-green-400 shrink-0">check_circle</span>
+<div>
+<strong class="block text-white text-sm">Session Specific</strong>
+<span class="text-xs text-gray-500">Only trades London and New York overlaps.</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="lg:col-span-8">
+<div class="glass-panel p-1 rounded-xl border border-white/5 h-full flex flex-col">
+<div class="p-6 border-b border-white/5 flex justify-between items-center">
+<h3 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-magenta">history</span> Recent Signal History
+                            </h3>
+<div class="flex items-center gap-2 text-xs text-gray-400">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Live Feed
+                            </div>
+</div>
+<div class="overflow-x-auto p-2">
+<table class="w-full text-left text-sm text-gray-400">
+<thead class="text-xs uppercase bg-white/5 text-gray-300">
+<tr>
+<th class="px-4 py-3 rounded-l">Asset</th>
+<th class="px-4 py-3">Type</th>
+<th class="px-4 py-3">Entry</th>
+<th class="px-4 py-3">Exit</th>
+<th class="px-4 py-3">Pips</th>
+<th class="px-4 py-3 text-right rounded-r">Result</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 font-medium text-white">GBP/JPY</td>
+<td class="px-4 py-3 text-green-400">BUY</td>
+<td class="px-4 py-3 font-mono">182.40</td>
+<td class="px-4 py-3 font-mono">182.95</td>
+<td class="px-4 py-3 text-white">+55</td>
+<td class="px-4 py-3 text-right text-green-400 font-bold">WIN</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 font-medium text-white">EUR/USD</td>
+<td class="px-4 py-3 text-red-400">SELL</td>
+<td class="px-4 py-3 font-mono">1.0850</td>
+<td class="px-4 py-3 font-mono">1.0820</td>
+<td class="px-4 py-3 text-white">+30</td>
+<td class="px-4 py-3 text-right text-green-400 font-bold">WIN</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 font-medium text-white">XAU/USD</td>
+<td class="px-4 py-3 text-green-400">BUY</td>
+<td class="px-4 py-3 font-mono">2345.00</td>
+<td class="px-4 py-3 font-mono">2340.00</td>
+<td class="px-4 py-3 text-white">-50</td>
+<td class="px-4 py-3 text-right text-red-500 font-bold">LOSS</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 font-medium text-white">USD/CAD</td>
+<td class="px-4 py-3 text-red-400">SELL</td>
+<td class="px-4 py-3 font-mono">1.3620</td>
+<td class="px-4 py-3 font-mono">1.3580</td>
+<td class="px-4 py-3 text-white">+40</td>
+<td class="px-4 py-3 text-right text-green-400 font-bold">WIN</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+<div class="glass-panel p-6 rounded-xl border border-white/5 text-center">
+<div class="text-3xl font-bold text-primary mb-1">78.4%</div>
+<div class="text-xs text-gray-500 uppercase tracking-widest">Win Rate</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/5 text-center">
+<div class="text-3xl font-bold text-accent-magenta mb-1">1:2.5</div>
+<div class="text-xs text-gray-500 uppercase tracking-widest">Avg R:R Ratio</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/5 text-center">
+<div class="text-3xl font-bold text-white mb-1">+12.8%</div>
+<div class="text-xs text-gray-500 uppercase tracking-widest">Monthly Return</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-white/5 text-center">
+<div class="text-3xl font-bold text-white mb-1">4.2%</div>
+<div class="text-xs text-gray-500 uppercase tracking-widest">Max Drawdown</div>
+</div>
+</div>
+<p class="mt-8 text-xs text-gray-600 text-center max-w-3xl mx-auto italic">
+                Disclaimer: Past performance is not indicative of future results. 
+                Trading involves risk. The statistics shown above represent the last 
+                30 days of signal activity on the Forex Factory Channel on Telegram.
+            </p>
+</div>
+</section>
+<section class="py-24 bg-background-dark relative border-t border-white/5">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-bold text-white">Trusted by Traders Globally</h2>
+<p class="text-gray-400 mt-4">Join a community of serious traders who value precision and transparency.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<div class="glass-panel-dark p-8 rounded-xl relative">
+<div class="absolute -top-4 -left-4 w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary text-2xl font-serif">"</div>
+<p class="text-gray-300 italic mb-6 leading-relaxed">"The latency on execution is practically zero. I've tried other signal services, but the institutional feed here is noticeably faster during news events."</p>
+<div class="flex items-center gap-4 border-t border-white/5 pt-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 flex items-center justify-center text-xs font-bold text-white">MJ</div>
+<div>
+<div class="text-white font-bold text-sm">Marcus Jenkins</div>
+<div class="text-primary text-xs">Verified Member • London</div>
+</div>
+</div>
+</div>
+<div class="glass-panel-dark p-8 rounded-xl relative mt-4 md:mt-0">
+<div class="absolute -top-4 -left-4 w-10 h-10 bg-accent-magenta/20 rounded-full flex items-center justify-center text-accent-magenta text-2xl font-serif">"</div>
+<p class="text-gray-300 italic mb-6 leading-relaxed">"Finally, a system that doesn't hide behind fake screenshots. The trade history is real, and the risk management logic has saved my account twice."</p>
+<div class="flex items-center gap-4 border-t border-white/5 pt-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 flex items-center justify-center text-xs font-bold text-white">SK</div>
+<div>
+<div class="text-white font-bold text-sm">Sarah K.</div>
+<div class="text-primary text-xs">Verified Member • Dubai</div>
+</div>
+</div>
+</div>
+<div class="glass-panel-dark p-8 rounded-xl relative">
+<div class="absolute -top-4 -left-4 w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary text-2xl font-serif">"</div>
+<p class="text-gray-300 italic mb-6 leading-relaxed">"I use the API integration to automate the signals. It's been running for 3 months with consistent results. Support is top tier."</p>
+<div class="flex items-center gap-4 border-t border-white/5 pt-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 flex items-center justify-center text-xs font-bold text-white">DL</div>
+<div>
+<div class="text-white font-bold text-sm">David Liu</div>
+<div class="text-primary text-xs">Verified Member • Singapore</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">lock_open</span>
+<span class="text-sm font-bold uppercase">256-Bit SSL<br/>Secured</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">security</span>
+<span class="text-sm font-bold uppercase">GDPR<br/>Compliant</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">verified</span>
+<span class="text-sm font-bold uppercase">Verified<br/>Results</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl">cloud_sync</span>
+<span class="text-sm font-bold uppercase">99.9%<br/>Uptime</span>
+</div>
+</div>
+</div>
+</section>
+<section class="border-t border-white/5 bg-black/40 py-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<div class="space-y-2">
+<div class="text-3xl md:text-4xl font-bold text-white neon-text-primary">0.05s</div>
+<div class="text-sm text-gray-500 uppercase tracking-widest">Average Latency</div>
+</div>
+<div class="space-y-2">
+<div class="text-3xl md:text-4xl font-bold text-white neon-text-primary">$4.2B+</div>
+<div class="text-sm text-gray-500 uppercase tracking-widest">Daily Volume</div>
+</div>
+<div class="space-y-2">
+<div class="text-3xl md:text-4xl font-bold text-white neon-text-primary">24/7</div>
+<div class="text-sm text-gray-500 uppercase tracking-widest">Market Uptime</div>
+</div>
+<div class="space-y-2">
+<div class="text-3xl md:text-4xl font-bold text-white neon-text-primary">SSL</div>
+<div class="text-sm text-gray-500 uppercase tracking-widest">256-bit Secured</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="relative py-20 px-6 border-t border-glass-border overflow-hidden bg-background-darker">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent pointer-events-none"></div>
+<div class="max-w-3xl mx-auto text-center relative z-10">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm font-bold uppercase tracking-wider mb-8 animate-pulse">
+<span class="material-symbols-outlined text-lg">warning</span>
+                Registration Closes in: <span class="text-white font-mono">03:45:12</span>
+</div>
+<h2 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Secure Your Spot.<br/>
+<span class="text-primary">Sync with the Market.</span>
+</h2>
+<p class="text-gray-400 mb-10 max-w-lg mx-auto text-lg">
+                Join 14,000+ traders leveraging institutional data. Spots for this month's intake are strictly limited to ensure server latency performance.
+            </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+<button class="w-full sm:w-auto bg-primary hover:bg-cyan-400 text-background-darker font-bold text-xl py-5 px-12 rounded shadow-[0_0_25px_rgba(37,209,244,0.5)] transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(37,209,244,0.7)] flex items-center justify-center gap-2">
+                    Start Trading Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="text-xs text-gray-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> No credit card required for demo
+                </div>
+</div>
+<div class="border-t border-white/5 pt-8">
+<p class="text-xs text-gray-600 max-w-2xl mx-auto leading-relaxed text-justify">
+<strong>Risk Warning:</strong> Trading Forex and CFDs carries a high level of risk to your capital and you should only trade with money you can afford to lose. Leverage can work against you as well as for you. Historical performance is not a guarantee of future results. Elite Forex is a data provider and does not offer financial advice. Please ensure you fully understand the risks involved before trading.
+                </p>
+<div class="mt-6 flex justify-center gap-6 text-xs text-gray-600">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Risk Disclosure</a>
+</div>
+<p class="mt-4 text-xs text-gray-700">© 2026 Forex Factory. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+</body></html>
